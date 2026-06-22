@@ -1,7 +1,7 @@
 from pathlib import Path
 from pathlib import Path
 import os  # 🔥 FALTABA ESTO
-
+ALLOWED_HOSTS = ['*']
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 MEDIA_URL = '/media/'
@@ -53,12 +53,25 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'mercado_core.wsgi.application'
 
-DATABASES = {
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+if 'RENDER' in os.environ:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'mercado_db',
         'USER': 'root',
-        'PASSWORD': '',   # ← VACÍO
+        'PASSWORD': '',
         'HOST': 'localhost',
         'PORT': '3306',
     }
