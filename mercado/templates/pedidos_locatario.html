@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos</title>
+</head>
+
+<body>
+
+    <h2>Pedidos del Locatario</h2>
+
+    {% for p in pedidos %}
+    <p>
+        Usuario: {{ p.nombre_usuario }} <br>
+        Código: {{ p.codigo }} <br>
+        Fecha: {{ p.fecha }} <br>
+        Estado: {{ p.estado }}
+    </p>
+    <hr>
+    {% empty %}
+    <p>No hay pedidos todavía</p>
+    {% endfor %}
+
+</body>
+
+</html>

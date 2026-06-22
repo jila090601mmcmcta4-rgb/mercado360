@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Negocio | Mercado360</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(circle at top left, #ffb347 0%, transparent 30%),
+                radial-gradient(circle at bottom right, #ff6b00 0%, transparent 30%),
+                linear-gradient(135deg,
+                    #fff7f0,
+                    #ffe7d1);
+
+            background-attachment: fixed;
+        }
+
+        /* HEADER */
+
+        .header {
+
+            background:
+                linear-gradient(135deg,
+                    #ff6b00,
+                    #ff9500,
+                    #ffb347);
+
+            background-size: 300% 300%;
+
+            animation: fondo 8s ease infinite;
+
+            color: white;
+
+            padding: 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            border-radius: 0 0 40px 40px;
+
+            box-shadow:
+                0 20px 50px rgba(255, 107, 0, .30);
+        }
+
+        @keyframes fondo {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 18px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+
+            padding: 14px 20px;
+
+            border-radius: 14px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-add {
+            background: #28a745;
+        }
+
+        .btn-history {
+            background: #212529;
+        }
+
+        .btn-exit {
+            background: #dc3545;
+        }
+
+        /* ESTADISTICAS */
+
+        .stats {
+
+            width: 92%;
+            margin: 35px auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .card-stat {
+
+            background:
+                rgba(255, 255, 255, .80);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            border: 1px solid rgba(255, 255, 255, .5);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .08);
+        }
+
+        .card-stat h2 {
+
+            font-size: 45px;
+
+            color: #ff6b00;
+
+            margin-bottom: 10px;
+        }
+
+        .card-stat p {
+
+            color: #555;
+
+            font-size: 16px;
+        }
+
+        /* TITULO */
+
+        .titulo {
+
+            width: 92%;
+            margin: auto;
+
+            margin-bottom: 20px;
+
+            color: #222;
+        }
+
+        /* PRODUCTOS */
+
+        .grid {
+
+            width: 92%;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(320px, 1fr));
+
+            gap: 25px;
+
+            padding-bottom: 50px;
+        }
+
+        .card {
+
+            background:
+                rgba(255, 255, 255, .90);
+
+            backdrop-filter: blur(12px);
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255, 255, 255, .4);
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, .12);
+
+            transition: .35s;
+        }
+
+        .card:hover {
+
+            transform:
+                translateY(-10px) scale(1.02);
+
+            box-shadow:
+                0 25px 50px rgba(255, 107, 0, .25);
+        }
+
+        .card img {
+
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .noimg {
+
+            height: 240px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 80px;
+
+            background: #f3f3f3;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+
+            color: #222;
+
+            margin-bottom: 10px;
+
+            font-size: 24px;
+        }
+
+        .card-body p {
+
+            color: #666;
+
+            margin-bottom: 15px;
+        }
+
+        .price {
+
+            color: #ff6b00;
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        .ok {
+            background: #28a745;
+        }
+
+        .off {
+            background: #dc3545;
+        }
+
+        .actions {
+
+            margin-top: 20px;
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+        .actions a {
+
+            text-decoration: none;
+
+            color: white;
+
+            padding: 10px 15px;
+
+            border-radius: 12px;
+
+            font-weight: bold;
+        }
+
+        .edit {
+            background: #0d6efd;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .empty {
+
+            text-align: center;
+
+            margin-top: 120px;
+        }
+
+        .empty h1 {
+            font-size: 80px;
+        }
+
+        .empty h2 {
+            color: #444;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+        <div>
+
+            <h1>
+                🏪 {{ locatario.nombre_puesto }}
+            </h1>
+
+            <p>
+                Propietario: {{ locatario.propietario }}
+            </p>
+
+        </div>
+
+        <div class="header-buttons">
+
+            <a href="{% url 'registrar_producto' %}" class="btn btn-add">
+                ➕ Registrar Producto
+            </a>
+
+            <a href="{% url 'historial_actividad' %}" class="btn btn-history">
+                📋 Historial
+            </a>
+
+            <a href="{% url 'salir' %}" class="btn btn-exit">
+                🚪 Cerrar sesión
+            </a>
+        </div>
+
+    </div>
+
+    <div class="stats">
+        <div class="card-stat">
+            <h2>{{ productos|length }}</h2>
+            <p>Productos Registrados</p>
+        </div>
+
+        <div class="card-stat">
+            <h2>🏪</h2>
+            <p>{{ locatario.categoria }}</p>
+        </div>
+
+        <div class="card-stat">
+            <h2>📍</h2>
+            <p>{{ locatario.ubicacion }}</p>
+        </div>
+
+    </div>
+
+    <h2 class="titulo">
+        📦 Mis Productos
+    </h2>
+
+    {% if productos %}
+
+    <div class="grid">
+
+        {% for p in productos %}
+
+        <div class="card">
+            {% if p.imagen %}
+            <img src="{{ p.imagen.url }}">
+            {% else %}
+            <div class="noimg">📦</div>
+            {% endif %}
+
+            <div class="card-body">
+
+                <h3>{{ p.nombre }}</h3>
+
+                <p>{{ p.descripcion|truncatechars:80 }}</p>
+
+                <div class="price">
+                    ${{ p.precio }}
+                </div>
+
+                {% if p.disponible %}
+                <span class="badge ok">
+                    ✅ Disponible
+                </span>
+                {% else %}
+                <span class="badge off">
+                    ❌ Agotado
+                </span>
+                {% endif %}
+
+                <div class="actions">
+
+                    <a href="{% url 'editar_producto' p.id %}" class="edit">
+                        ✏ Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_producto' p.id %}" class="delete">
+                        🗑 Eliminar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h1>📦</h1>
+
+        <h2>No tienes productos registrados</h2>
+
+        <br>
+
+        <a href="{% url 'registrar_producto' %}" class="btn btn-add">
+            ➕ Registrar Primer Producto
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>

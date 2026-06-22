@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Productos | Mercado360</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f5f6f8;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(255, 107, 0, .25);
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .volver {
+            text-decoration: none;
+            background: white;
+            color: #222;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .volver:hover {
+            transform: translateY(-3px);
+        }
+
+        .titulo {
+            text-align: center;
+            padding: 45px 20px 15px;
+        }
+
+        .titulo h1 {
+            color: #222;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .titulo p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .grid {
+            width: 92%;
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 25px;
+            padding-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: .3s;
+            border-top: 6px solid #ff6b00;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(255, 107, 0, .20);
+        }
+
+        .icono {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .nombre {
+            font-size: 26px;
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .categoria {
+            background: #fff2e8;
+            color: #ff6b00;
+            padding: 8px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .ubicacion {
+            color: #666;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #ff6b00;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #e85f00;
+        }
+
+        .vacio {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .vacio h2 {
+            color: #444;
+            margin-top: 15px;
+        }
+
+        .vacio p {
+            color: #777;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+
+        <div class="logo">
+            🛒 Mercado360
+        </div>
+
+        <a href="{% url 'inicio' %}" class="volver">
+            ← Regresar
+        </a>
+
+    </div>
+
+    <div class="titulo">
+
+        <h1>Resultados</h1>
+
+        <p>
+            Búsqueda: <strong>{{ query }}</strong>
+        </p>
+
+    </div>
+
+    {% if productos %}
+
+    <div class="grid">
+
+        {% for p in productos %}
+
+        <div class="card">
+
+            <div class="icono">
+                🛒
+            </div>
+
+            <div class="nombre">
+                {{ p.nombre }}
+            </div>
+
+            <div class="categoria">
+                ${{ p.precio }}
+            </div>
+
+            <div class="ubicacion">
+                🏪 {{ p.locatario.nombre_puesto }}
+            </div>
+
+            <div class="ubicacion">
+                {{ p.descripcion }}
+            </div>
+
+            <a href="{% url 'ver_puesto' p.locatario.id %}" class="btn">
+                Ver puesto
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="vacio">
+
+        <h1 style="font-size:90px;">🔍</h1>
+
+        <h2>No encontramos productos</h2>
+
+        <p>
+            No existe ningún producto relacionado con "{{ query }}"
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>

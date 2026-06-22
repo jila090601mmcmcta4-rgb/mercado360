@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+        }
+
+        h1 {
+            color: #ff6b00;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        button {
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #e65c00;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        img {
+            width: 250px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>✏️ Editar Producto</h1>
+
+        {% if error %}
+
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Nombre del producto</label> <input type="text" name="nombre" value="{{ producto.nombre }}" required>
+
+            <label>Descripción</label>
+
+            <textarea name="descripcion" rows="4">{{ producto.descripcion }}</textarea>
+
+            <label>Precio</label> <input type="number" step="0.01" name="precio" value="{{ producto.precio }}" required>
+
+            {% if producto.imagen %}
+
+            <center>
+                <img src="{{ producto.imagen.url }}">
+            </center>
+            {% endif %}
+
+            <label>Nueva imagen</label> <input type="file" name="imagen">
+
+            <label>
+                <input type="checkbox" name="disponible" {% if producto.disponible %}checked{% endif %}>
+                Producto disponible
+            </label>
+
+            <br><br>
+
+            <h3>🔒 Confirmación de seguridad</h3>
+
+            <label>Correo del locatario</label> <input type="email" name="correo" required>
+
+            <label>Contraseña del locatario</label> <input type="password" name="password" required>
+
+            <button type="submit">
+                Guardar
+            </button>
+
+            <br><br>
+
+            <a href="{% url 'panel_locatario' %}" style="
+    display:block;
+    text-align:center;
+    background:#ff9800;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;">
+                ↩️ Volver al Panel
+            </a>
+        </form>
+
+    </div>
+
+</body>
+
+</html>

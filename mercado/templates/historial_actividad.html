@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Pedidos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f5f6f8;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6b00;
+            margin-bottom: 30px;
+            font-size: 40px;
+        }
+
+        .actividad {
+            max-width: 850px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+            border-left: 6px solid #ff6b00;
+        }
+
+        .usuario {
+            font-size: 24px;
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .dato {
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .productos {
+            margin-top: 20px;
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .productos h4 {
+            color: #ff6b00;
+            margin-bottom: 12px;
+        }
+
+        .producto {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .producto:last-child {
+            border-bottom: none;
+        }
+
+        .total {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00a651;
+            text-align: right;
+        }
+
+        .volver {
+            display: block;
+            width: 240px;
+            margin: 30px auto;
+            text-align: center;
+            text-decoration: none;
+            background: #222;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .vacio {
+            text-align: center;
+            margin-top: 80px;
+            color: #666;
+            font-size: 22px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>📋 Historial de Pedidos</h1>
+    {% for p in pedidos %}
+
+    <div class="pedido">
+
+        <h3>
+            👤 {{ p.nombre_usuario }}
+        </h3>
+
+        <p>📦 Código: {{ p.codigo }}</p>
+        <p>📅 Fecha: {{ p.fecha }}</p>
+
+        <div class="productos">
+
+            <h4>🛒 Productos comprados</h4>
+
+            {% for detalle in p.detalles.all %}
+            <p>
+                {{ detalle.producto.nombre }} x {{ detalle.cantidad }}
+                - ${{ detalle.subtotal }}
+            </p>
+            {% empty %}
+            <p>No hay productos registrados.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="total">
+            💰 Total: ${{ p.total }}
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="vacio">
+        No hay pedidos registrados.
+    </div>
+
+    {% endfor %}
+
+    <a href="{% url 'panel_locatario' %}" class="volver">
+        ⬅ Volver al panel
+    </a>
+
+</body>
+
+</html>

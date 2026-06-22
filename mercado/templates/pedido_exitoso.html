@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido Generado</title>
+</head>
+
+<body>
+
+    <h1>✅ Pedido generado</h1>
+
+    <h2>Código:</h2>
+
+    <h1>{{ codigo }}</h1>
+
+    <h2>Total:</h2>
+
+    <h1>${{ total }}</h1>
+
+    <p>
+        Muestra este código al locatario para recoger tus productos.
+    </p>
+
+    <a href="{% url 'inicio' %}">
+        Volver al inicio
+    </a>
+
+</body>
+
+</html>

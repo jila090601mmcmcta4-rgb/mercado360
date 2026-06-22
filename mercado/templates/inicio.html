@@ -1,0 +1,728 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Nombre que aparece en la pestaña -->
+    <title>Mercado 360</title>
+
+    <style>
+        /* Reinicia espacios y tamaños */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Fondo principal pastel */
+        body {
+            min-height: 100vh;
+
+            background: linear-gradient(-45deg,
+                    #ffd6a5,
+                    #ffcad4,
+                    #cde7ff,
+                    #fff3b0,
+                    #d8f3dc,
+                    #e0c3fc);
+
+            background-size: 600% 600%;
+
+            animation: fondoPastel 8s ease infinite;
+        }
+
+        @keyframes fondoPastel {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            25% {
+                background-position: 50% 100%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            75% {
+                background-position: 50% 0%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Barra superior */
+        .header {
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.7);
+
+            backdrop-filter: blur(12px);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6c63ff;
+        }
+
+        /* Buscador */
+        .search {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            margin: 0 30px;
+        }
+
+        .search input {
+            width: 100%;
+            max-width: 500px;
+
+            padding: 14px 18px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 30px;
+
+            background: white;
+
+            font-size: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .search input:focus {
+            box-shadow: 0 0 0 4px rgba(108, 99, 255, .2);
+        }
+
+        /* Parte derecha */
+        .right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Carrito */
+        .cart {
+            text-decoration: none;
+
+            background: white;
+
+            padding: 10px 16px;
+
+            border-radius: 30px;
+
+            color: #333;
+            font-weight: 600;
+
+            transition: .3s;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .cart:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Salir */
+        .salir {
+            text-decoration: none;
+
+            background: #ff6b81;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .salir:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 129, .35);
+        }
+
+        /* Tarjeta de ubicación */
+        .ubicacion {
+            padding: 35px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ubicacion-card {
+
+            width: 90%;
+            max-width: 800px;
+
+            background: rgba(255, 255, 255, .75);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            padding: 30px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .ubicacion-card h2 {
+            color: #5d54ff;
+            margin-bottom: 10px;
+        }
+
+        .ubicacion-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .ubicacion-card a {
+            text-decoration: none;
+
+            background: linear-gradient(135deg,
+                    #6c63ff,
+                    #8f8bff);
+
+            color: white;
+
+            padding: 12px 24px;
+
+            border-radius: 30px;
+
+            display: inline-block;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .ubicacion-card a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Panel locatario */
+        .panel-locatario {
+            display: flex;
+            justify-content: center;
+            margin: 20px;
+        }
+
+        .panel-overlay {
+
+            width: 90%;
+            max-width: 1100px;
+
+            background: rgba(255, 255, 255, .75);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            padding: 30px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .badge-locatario {
+
+            background: #fff0c2;
+
+            color: #8d6b00;
+
+            padding: 8px 15px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            display: inline-block;
+
+            margin-bottom: 10px;
+        }
+
+        .panel-info h2 {
+            color: #5d54ff;
+        }
+
+        .panel-info p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .panel-botones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-panel {
+            text-decoration: none;
+
+            background: linear-gradient(135deg,
+                    #c5ebee,
+                    #7fe2e4);
+
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 25px;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .btn-panel:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Aquí empiezan las tarjetas de productos */
+        .productos {
+            width: 95%;
+            max-width: 1400px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fill,
+                    minmax(280px, 1fr));
+
+            gap: 25px;
+
+            padding: 30px 0;
+        }
+
+        .card {
+
+            background: rgba(255, 255, 255, .82);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            transition: .35s;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .noimg {
+            height: 220px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 70px;
+
+            background: #f5f5f5;
+        }
+
+        .info {
+            padding: 20px;
+        }
+
+        .info h3 {
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .precio {
+            font-size: 24px;
+            font-weight: bold;
+            color: #5d54ff;
+            margin-bottom: 12px;
+        }
+
+        .ok {
+            background: #d9ffe7;
+            color: #198754;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            display: inline-block;
+        }
+
+        .no {
+            background: #ffe0e0;
+            color: #dc3545;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            display: inline-block;
+        }
+
+        /* Botón agregar */
+        .btn-agregar {
+
+            width: 100%;
+
+            margin-top: 15px;
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-weight: bold;
+
+            background: linear-gradient(135deg,
+                    #6c63ff,
+                    #8f8bff);
+
+            transition: .3s;
+        }
+
+        .btn-agregar:hover {
+            transform: scale(1.03);
+        }
+
+        /* Controles del carrito */
+        .contador {
+
+            margin-top: 15px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .contador button {
+
+            width: 40px;
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 20px;
+
+            color: white;
+
+            background: #6c63ff;
+        }
+
+        .contador span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        /* Adaptación para celular */
+        @media(max-width:768px) {
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search {
+                width: 100%;
+                margin: 0;
+            }
+
+            .panel-overlay {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+    <audio id="musica" autoplay loop>
+        <source src="{% static 'css/audio/musica.mp3' %}" type="audio/mpeg">
+    </audio>
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">🛒 Mercado360</div>
+
+        <!-- BUSCADOR -->
+        <form class="search" method="GET" action="{% url 'buscar' %}">
+            <input type="text" name="q" placeholder="Buscar productos..." required>
+        </form>
+
+        <div class="right">
+
+            <!-- CARRITO -->
+            <a href="{% url 'carrito' %}" class="cart">
+                🛒 <span id="contador">0</span>
+            </a>
+
+            <a class="salir" href="{% url 'salir' %}">
+                🚪 Salir
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- UBICACIÓN -->
+    <section class="ubicacion">
+
+        <div class="ubicacion-card">
+            <h2>📍 Ubicación del mercado</h2>
+            <p>Encuéntranos en Google Maps</p>
+
+            <a href="https://maps.app.goo.gl/gSdhEUjDSvJceVGY6" target="_blank">
+                Ver ubicación
+            </a>
+        </div>
+
+    </section>
+
+    <!-- PANEL LOCATARIO -->
+    {% if request.session.tipo == "locatario" %}
+
+    <section class="panel-locatario">
+
+        <div class="panel-overlay">
+
+            <div class="panel-info">
+                <span class="badge-locatario">🏪 Modo Locatario</span>
+
+                <h2>Bienvenido</h2>
+
+                <p>{{ request.session.correo }}</p>
+            </div>
+
+            <div class="panel-botones">
+
+                <a href="{% url 'panel_locatario' %}" class="btn-panel">
+                    ⚙️ Administrar Negocio
+                </a>
+
+                <a href="{% url 'historial_actividad' %}" class="btn-panel">
+                    📋 Historial
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <!-- PRODUCTOS -->
+    <section class="productos">
+
+        {% for producto in productos %}
+
+        <div class="card">
+
+           <div class="img">
+    {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}">
+    {% else %}
+        <div class="noimg">📦</div>
+    {% endif %}
+</div>
+
+            <div class="info">
+
+                <h3>{{ producto.nombre }}</h3>
+                <p>{{ producto.descripcion }}</p>
+
+                <div class="precio">${{ producto.precio }}</div>
+
+                {% if producto.disponible %}
+                <span class="ok">Disponible</span>
+                {% else %}
+                <span class="no">Agotado</span>
+                {% endif %}
+
+                <!-- BOTÓN CARRITO -->
+
+                <div class="control-carrito">
+
+
+                    <button class="btn-agregar" onclick="agregarCarrito({{ producto.id }})">
+                        + Agregar
+                    </button>
+
+                    <div class="contador" id="control-{{ producto.id }}" style="display:none;">
+
+                        <button class="menos" onclick="disminuirCarrito({{ producto.id }})">
+                            −
+                        </button>
+
+                        <span id="cantidad-{{ producto.id }}">
+                            0
+                        </span>
+
+                        <button class="mas" onclick="agregarCarrito({{ producto.id }})">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+        {% empty %}
+        <h2>No hay productos</h2>
+        {% endfor %}
+
+    </section>
+
+    <!-- JS CARRITO -->
+    <script>
+
+        function actualizarCarrito() {
+
+            fetch("/contar-carrito/")
+                .then(res => res.json())
+                .then(data => {
+
+                    document.getElementById("contador").innerText =
+                        data.cantidad;
+                });
+
+        }
+
+        function agregarCarrito(id) {
+
+            fetch(`/agregar-carrito/${id}/`)
+                .then(res => res.json())
+                .then(data => {
+
+                    if (data.error === "login_required") {
+                        return;
+                    }
+
+                    let control = document.getElementById(`control-${id}`);
+                    let cantidad = document.getElementById(`cantidad-${id}`);
+
+                    if (control.style.display === "none") {
+
+                        control.style.display = "flex";
+
+                        let boton = control.parentElement.querySelector(".btn-agregar");
+                        boton.style.display = "none";
+                    }
+
+                    cantidad.innerText = data.cantidad;
+
+                    actualizarCarrito(); // 🔥 IMPORTANTE
+
+                });
+        }
+
+        function disminuirCarrito(id) {
+
+            fetch(`/disminuir-carrito/${id}/`)
+                .then(res => res.json())
+                .then(data => {
+
+                    let cantidad = document.getElementById(`cantidad-${id}`);
+                    let control = document.getElementById(`control-${id}`);
+
+                    if (data.cantidad <= 0) {
+
+                        control.style.display = "none";
+
+                        let boton = control.parentElement.querySelector(".btn-agregar");
+                        boton.style.display = "block";
+
+                    } else {
+
+                        cantidad.innerText = data.cantidad;
+                    }
+
+                    actualizarCarrito();
+                });
+        }
+
+        document.addEventListener("DOMContentLoaded", actualizarCarrito);
+
+        const musica = document.getElementById("musica");
+        musica.volume = 0.08;
+    </script>
+</body>
+
+</html>

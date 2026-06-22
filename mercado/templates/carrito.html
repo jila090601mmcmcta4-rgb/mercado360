@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Carrito | Mercado360</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f6f8;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6b00;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+        }
+
+        .nombre {
+            font-size: 24px;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .puesto {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .precio {
+            color: #ff6b00;
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .cantidad-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cantidad-box a {
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ff6b00;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .cantidad {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .subtotal {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        .total {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+        }
+
+        .total h2 {
+            color: #ff6b00;
+            font-size: 32px;
+        }
+
+        .volver {
+            display: block;
+            width: 240px;
+            margin: 20px auto;
+            text-align: center;
+            text-decoration: none;
+            background: #222;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .btn-finalizar {
+            display: block;
+            width: 240px;
+            margin: 20px auto;
+            text-align: center;
+            background: linear-gradient(135deg, #00c853, #009624);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ===== MODAL TICKET ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ticket {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .ticket h2 {
+            color: #ff6b00;
+            margin-bottom: 15px;
+        }
+
+        .ticket p {
+            margin: 6px 0;
+        }
+
+        .alerta {
+            margin-top: 15px;
+            color: red;
+            font-weight: bold;
+        }
+
+        .btn-ok {
+            margin-top: 15px;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .vacio {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .vacio h2 {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 Mi Carrito</h1>
+
+    {% for item in items %}
+
+    <div class="card">
+
+        <div class="nombre">{{ item.producto.nombre }}</div>
+
+        <div class="puesto">🏪 {{ item.producto.locatario.nombre_puesto }}</div>
+
+        <div class="precio">${{ item.producto.precio }}</div>
+
+        <div class="cantidad-box">
+            <a href="{% url 'disminuir' item.producto.id %}">−</a>
+            <div class="cantidad">{{ item.cantidad }}</div>
+            <a href="{% url 'aumentar' item.producto.id %}">+</a>
+        </div>
+
+        <div class="subtotal">
+            Subtotal: ${{ item.producto.precio }} × {{ item.cantidad }}
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="vacio">
+        <h2>Tu carrito está vacío 🛒</h2>
+    </div>
+
+    {% endfor %}
+
+    <div class="total">
+        <h2>Total: ${{ total }}</h2>
+    </div>
+
+    {% if es_invitado %}
+
+    <button class="btn-finalizar" onclick="mostrarLogin()">
+        Finalizar compra
+    </button>
+
+    {% elif items %}
+
+    <button class="btn-finalizar" onclick="finalizarCompra()">
+        Finalizar compra
+    </button>
+
+    {% endif %}
+
+
+
+    <a href="{% url 'inicio' %}" class="volver">← Seguir comprando</a>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="ticket">
+            <h2>🎉 Pedido confirmado</h2>
+
+            <p id="codigo"></p>
+            <p id="locatario"></p>
+            <p id="ubicacion"></p>
+            <p id="fecha"></p>
+            <p id="hora"></p>
+
+            <div class="alerta">
+                ⏰ Tienes 48 horas para recoger tu pedido
+            </div>
+
+            <button class="btn-ok" onclick="cerrarModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+
+        function mostrarLogin() {
+
+            let continuar = confirm(
+                "Para continuar debes registrarte o iniciar sesión."
+            );
+
+            if (continuar) {
+                window.location.href = "/";
+            }
+
+        }
+        function finalizarCompra() {
+
+            fetch("/finalizar-compra/", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "Content-Type": "application/json"
+                }
+            })
+                .then(res => res.json())
+                .then(data => {
+
+                    if (data.error) {
+                        alert(data.error);
+                        return;
+                    }
+
+                    document.getElementById("modal").style.display = "flex";
+
+                    let texto = "";
+
+                    data.pedidos.forEach(pedido => {
+
+                        texto +=
+                            "Código: " + pedido.codigo + "\n" +
+                            "Locatario: " + pedido.locatario + "\n" +
+                            "Ubicación: " + pedido.ubicacion + "\n\n";
+                    });
+
+                    document.getElementById("codigo").innerText = texto;
+
+                    document.getElementById("locatario").innerText = "";
+                    document.getElementById("ubicacion").innerText = "";
+
+                    document.getElementById("fecha").innerText =
+                        "Fecha: " + data.fecha;
+
+                    document.getElementById("hora").innerText =
+                        "Hora: " + data.hora;
+
+                })
+                .catch(error => {
+
+                    console.error(error);
+                    alert("Error al finalizar compra");
+
+                });
+
+        }
+
+        function cerrarModal() {
+            document.getElementById("modal").style.display = "none";
+            window.location.href = "/inicio/";
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+    </script>
+</body>
+
+</html>

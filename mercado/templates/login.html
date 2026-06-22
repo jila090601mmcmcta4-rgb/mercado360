@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mercado360</title>
+
+    {% load static %}
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg,
+                    #fff7f0,
+                    #fff3e6,
+                    #ffffff);
+
+            padding: 30px;
+        }
+
+        .contenedor {
+            width: 1100px;
+            max-width: 100%;
+
+            display: flex;
+            overflow: hidden;
+
+            border-radius: 35px;
+
+            background: white;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .12);
+
+            border: 1px solid #f0f0f0;
+        }
+
+        .izquierda {
+            width: 50%;
+
+            background: linear-gradient(135deg,
+                    #ff7b00,
+                    #ff9d00,
+                    #ffb347);
+
+            color: white;
+
+            padding: 70px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .izquierda::before {
+            content: '';
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            background: rgba(255, 255, 255, .12);
+
+            border-radius: 50%;
+
+            top: -100px;
+            right: -100px;
+        }
+
+        .izquierda::after {
+            content: '';
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            background: rgba(255, 255, 255, .08);
+
+            border-radius: 50%;
+
+            bottom: -80px;
+            left: -80px;
+        }
+
+        .logo {
+            font-size: 95px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+
+            text-shadow:
+                0 10px 20px rgba(0, 0, 0, .15);
+        }
+
+        .izquierda h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+        }
+
+        .izquierda p {
+            font-size: 20px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+            opacity: .95;
+        }
+
+        .derecha {
+            width: 50%;
+            padding: 70px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .titulo {
+            font-size: 42px;
+            color: #222;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #777;
+            margin-bottom: 35px;
+            font-size: 16px;
+        }
+
+        .error {
+            background: #fff1f1;
+            color: #d32f2f;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            border-left: 5px solid #d32f2f;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+
+            border: 2px solid #e5e5e5;
+
+            border-radius: 16px;
+
+            margin-bottom: 18px;
+
+            font-size: 15px;
+
+            transition: .3s;
+        }
+
+        input:focus {
+            outline: none;
+
+            border-color: #ff7b00;
+
+            box-shadow:
+                0 0 0 4px rgba(255, 123, 0, .15);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 16px;
+
+            background: linear-gradient(135deg,
+                    #ff7b00,
+                    #ff9d00);
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        button:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(255, 123, 0, .30);
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            color: #555;
+        }
+
+        .links a {
+            color: #ff7b00;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .links a:hover {
+            opacity: .8;
+        }
+
+        .invitado {
+            margin-top: 15px;
+        }
+
+        @media(max-width:900px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .izquierda,
+            .derecha {
+                width: 100%;
+            }
+
+            .izquierda {
+                padding: 50px;
+            }
+
+            .derecha {
+                padding: 40px;
+            }
+
+            .izquierda h1 {
+                font-size: 42px;
+            }
+
+            .logo {
+                font-size: 70px;
+            }
+        }
+
+        /* Animación del logo */
+        .logo {
+
+            animation: zoomLogo 3s ease-in-out infinite;
+        }
+
+        /* Animación del título */
+        .izquierda h1 {
+
+            animation: zoomTitulo 3s ease-in-out infinite;
+        }
+
+        /* Efecto de acercarse y alejarse */
+        @keyframes zoomLogo {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes zoomTitulo {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="izquierda">
+
+            <div class="logo">🏪</div>
+
+            <h1>Mercado360</h1>
+
+            <p>
+                Compra productos frescos directamente de los locatarios de tu mercado favorito.
+            </p>
+
+        </div>
+
+        <div class="derecha">
+
+            <div class="titulo">
+                Bienvenido
+            </div>
+
+            <div class="subtitulo">
+                Inicia sesión para continuar
+            </div>
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label>Correo electrónico</label>
+
+                <input type="email" name="correo" placeholder="correo@ejemplo.com" required>
+
+                <label>Contraseña</label>
+
+                <input type="password" name="password" placeholder="********" required>
+
+                <button type="submit">
+                    Iniciar Sesión
+                </button>
+
+            </form>
+
+            <div class="links">
+
+                ¿No tienes cuenta?
+
+                <br><br>
+
+                <a href="{% url 'seleccion_registro' %}">
+                    Crear cuenta
+                </a>
+
+                <div class="invitado">
+
+                    <a href="{% url 'entrar_invitado' %}">
+                        Entrar como invitado
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

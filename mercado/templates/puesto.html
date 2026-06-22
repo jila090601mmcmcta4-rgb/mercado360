@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ locatario.nombre_puesto }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .contenedor {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .producto {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
+        }
+
+        .control-carrito {
+            margin-top: 15px;
+        }
+
+        .btn-agregar {
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .contador {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contador button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+    <div class="contenedor">
+
+        <h1>{{ locatario.nombre_puesto }}</h1>
+
+        <p>
+            📍 {{ locatario.ubicacion }}
+        </p>
+
+        <hr><br>
+
+        {% for producto in productos %}
+
+        <div class="producto">
+
+            <h3>{{ producto.nombre }}</h3>
+
+            <p>{{ producto.descripcion }}</p>
+
+            <p>
+                <strong>${{ producto.precio }}</strong>
+            </p>
+
+            <div class="control-carrito">
+
+                <button class="btn-agregar" onclick="agregarCarrito({{ producto.id }})">
+                    + Agregar
+                </button>
+
+                <div class="contador" id="control-{{ producto.id }}" style="display:none;">
+
+                    <button onclick="disminuirCarrito({{ producto.id }})">
+                        −
+                    </button>
+
+                    <span id="cantidad-{{ producto.id }}">
+                        0
+                    </span>
+
+                    <button onclick="agregarCarrito({{ producto.id }})">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No hay productos registrados.</p>
+
+        {% endfor %}
+
+        <a href="{% url 'inicio' %}" class="volver">
+            ← Volver
+        </a>
+
+    </div>
+
+    <script>
+
+        function agregarCarrito(id) {
+
+            fetch(`/agregar-carrito/${id}/`)
+                .then(res => res.json())
+                .then(data => {
+
+                    let control =
+                        document.getElementById(`control-${id}`);
+
+                    let cantidad =
+                        document.getElementById(`cantidad-${id}`);
+
+                    if (control.style.display === "none") {
+
+                        control.style.display = "flex";
+
+                        let boton =
+                            control.parentElement.querySelector(".btn-agregar");
+
+                        boton.style.display = "none";
+                    }
+
+                    cantidad.innerText = data.cantidad;
+                });
+        }
+
+        function disminuirCarrito(id) {
+
+            fetch(`/disminuir-carrito/${id}/`)
+                .then(res => res.json())
+                .then(data => {
+
+                    let cantidad =
+                        document.getElementById(`cantidad-${id}`);
+
+                    let control =
+                        document.getElementById(`control-${id}`);
+
+                    if (data.cantidad <= 0) {
+
+                        control.style.display = "none";
+
+                        let boton =
+                            control.parentElement.querySelector(".btn-agregar");
+
+                        boton.style.display = "inline-block";
+
+                    } else {
+
+                        cantidad.innerText = data.cantidad;
+                    }
+                });
+        }
+
+    </script>
+
+
+</body>
+
+</html>

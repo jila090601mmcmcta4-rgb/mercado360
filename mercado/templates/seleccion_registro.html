@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Mercado360</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(circle at top left,
+                    rgba(255, 165, 0, .25),
+                    transparent 30%),
+
+                radial-gradient(circle at bottom right,
+                    rgba(255, 107, 0, .25),
+                    transparent 30%),
+
+                linear-gradient(135deg,
+                    #fff8f2,
+                    #fff1e5);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .btn-regresar {
+            position: fixed;
+
+            top: 25px;
+            left: 25px;
+
+            background: white;
+
+            color: #ff6b00;
+
+            text-decoration: none;
+
+            padding: 14px 22px;
+
+            border-radius: 15px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, .08);
+
+            transition: .3s;
+        }
+
+        .btn-regresar {
+
+            position: fixed;
+
+            top: 25px;
+            left: 25px;
+
+            background: #111;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 14px 24px;
+
+            border-radius: 15px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, .25);
+
+            transition: .3s;
+        }
+
+        .btn-regresar:hover {
+
+            background: #000;
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .35);
+        }
+
+        .contenedor {
+
+            width: 100%;
+            max-width: 1100px;
+
+            background: rgb(255, 255, 255);
+
+            border-radius: 35px;
+
+            padding: 60px;
+
+            box-shadow:
+                0 20px 60px rgba(255, 107, 0, .12);
+
+            border: 1px solid rgba(255, 107, 0, .08);
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo h1 {
+            font-size: 55px;
+            color: #ff6b00;
+            margin-bottom: 15px;
+        }
+
+        .titulo p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .opciones {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tarjeta {
+
+            width: 380px;
+
+            background: white;
+
+            border: 2px solid #ffe2cc;
+
+            border-radius: 30px;
+
+            padding: 40px 30px;
+
+            text-decoration: none;
+
+            text-align: center;
+
+            transition: .35s;
+        }
+
+        .tarjeta:hover {
+
+            transform:
+                translateY(-10px);
+
+            border-color: #ff6b00;
+
+            box-shadow:
+                0 20px 40px rgba(255, 107, 0, .20);
+        }
+
+        .icono {
+            font-size: 90px;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta h2 {
+            color: #ff6b00;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .invitado {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .invitado a {
+
+            display: inline-block;
+
+            background: #ff6b00;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 15px 30px;
+
+            border-radius: 15px;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .invitado a:hover {
+            transform: translateY(-4px);
+            background: #e85f00;
+        }
+
+        @media(max-width:850px) {
+
+            .contenedor {
+                padding: 40px 25px;
+            }
+
+            .titulo h1 {
+                font-size: 40px;
+            }
+
+            .tarjeta {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <a href="{% url 'login' %}" class="btn-regresar">
+        ← Regresar
+    </a>
+
+    <div class="contenedor">
+
+        <div class="titulo">
+
+            <h1>🛒 Mercado360</h1>
+
+            <p>
+                Selecciona cómo deseas registrarte
+            </p>
+
+        </div>
+
+        <div class="opciones">
+
+            <a href="{% url 'registro_usuario' %}" class="tarjeta">
+
+                <div class="icono">👤</div>
+
+                <h2>Usuario</h2>
+
+                <p>
+                    Explora productos, agrega artículos
+                    a tu carrito y encuentra fácilmente
+                    los mejores puestos del mercado.
+                </p>
+
+            </a>
+
+            <a href="{% url 'registro_locatario' %}" class="tarjeta">
+
+                <div class="icono">🏪</div>
+
+                <h2>Locatario</h2>
+
+                <p>
+                    Publica tus productos, administra
+                    tu negocio y muestra tu puesto
+                    a todos los clientes de Mercado360.
+                </p>
+
+            </a>
+
+        </div>
+
+        <div class="invitado">
+
+            <a href="{% url 'inicio' %}">
+                👀 Entrar como invitado
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
